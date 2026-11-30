@@ -84,3 +84,5 @@ uv run python -m simplified_python.skill                # regenerate skills/simp
 uv run pytest                                           # run the tests
 uv run examples/inventory.py                            # run an example
 ```
+
+With Nix, `nix develop` gives a shell with Python 3.14 and uv from nixpkgs (see `flake.nix`), and the commands above work unchanged inside it. The shell sets `UV_PYTHON` to the Nix Python and `UV_PYTHON_DOWNLOADS=never`, so `.venv` is always built on the same 3.14 that the registry's `ast` coverage check expects. With direnv, put `use flake` in `.envrc` (ignored by git) and run `direnv allow`.
